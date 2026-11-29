@@ -93,7 +93,7 @@ spec validation — live in [`examples/`](examples/).
 | Just the 100 header                   | `parse_header(src)`           |
 | Build a pandas DataFrame              | `to_dataframe(src)`           |
 | Write a flat CSV (no pandas)          | `write_csv(rows, out)`        |
-| Validate against AEMO MDFF v2.6       | `validate_file(src)`          |
+| Check basic file structure            | `validate_file(src)`          |
 | Compute / verify an NMI checksum      | `nmi_checksum`, `validate_nmi`|
 | Group readings by NMI / channel       | `aggregate.group_by_nmi(rows)`|
 | Roll up to daily totals               | `aggregate.daily_totals(rows)`|
@@ -110,6 +110,14 @@ Each `parse(...)` yields an `IntervalReading` with `nmi`,
 `reason_description`, `update_datetime`, `msats_load_datetime`. See
 the type stubs (`from aemo_mdff_reader import IntervalReading`) for the
 exact signatures.
+
+When a meter records a power outage for part of a day with actual readings,
+the `300` record carries day-level quality `V` and the inclusive `400` range
+carries quality `A` and reason code `43`. See [AEMO MDFF v3.0, sections 3.3.5, 4.4 and 4.5](https://www.aemo.com.au/-/media/files/electricity/nem/retail_and_metering/market_settlement_and_transfer_solutions/2026/mdff-specification-nem12-nem13-v3.pdf).
+`parse(src)` and `parse_to_columns(src)` return the `300` quality and reason as
+supplied. Use `parse_events(src)` to read the individual `400` ranges. The
+lightweight `validate_file(src)` checks can pass a `V` record without its
+required `400` records.
 
 `value` is `float | None`: an empty cell in the source file is a
 *missing* reading and stays `None` rather than becoming `0.0`, which
