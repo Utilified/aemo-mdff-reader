@@ -4,6 +4,13 @@ All notable changes are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the
 project follows [Semantic Versioning](https://semver.org/).
 
+## [4.0.3](https://github.com/Utilified/aemo-mdff-reader/compare/v4.0.2...v4.0.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* **ci:** restore the pinned fuzz build backend ([#177](https://github.com/Utilified/aemo-mdff-reader/issues/177)) ([4ca4085](https://github.com/Utilified/aemo-mdff-reader/commit/4ca408563cf680d1030ffc36f30b73dd1ac5a4fe))
+
 ## [4.0.2](https://github.com/Utilified/aemo-mdff-reader/compare/v4.0.1...v4.0.2) (2026-11-22)
 
 
